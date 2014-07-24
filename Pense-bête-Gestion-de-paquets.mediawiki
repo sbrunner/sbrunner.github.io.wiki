@@ -1,0 +1,112 @@
+
+===Compilation de modules sous Debian-Ubuntu===
+Télécharger les sources
+ sudo apt-get install 'module'-source
+
+Compile et installe le module
+ sudo module-assistant prepare # May not be needed
+ sudo module-assistant get 'module'
+ sudo module-assistant build 'module'
+ sudo module-assistant install 'module'
+
+Ou plus simplement
+ sudo module-assistant auto-install 'module'
+
+===Commandes utile pour créer un système identique au premier===
+
+Pour obtenir les paquets installé (dans le fichier liste) :
+ dpkg --get-selections | grep install | awk '{print $1}' > liste
+ou
+ COLUMNS=300 && dpkg -l | grep ^ii | awk '{print $2}' > liste
+
+Pour les installer :
+ sudo dpkg --set-selections < liste && sudo apt-get dselect-upgrade
+ou
+ sudo apt-get install `cat liste`
+
+Repris de : http://forum.ubuntu-fr.org/viewtopic.php?id=8137, http://forum.ubuntu-fr.org/viewtopic.php?pid=96937#p96937
+
+==== Debfoster ====
+On peut également utiliser <code>debfoster</code> qui a l'aventage de tenir compte des dépandances :
+ sudo apt-get install debfoster # Install
+ sudo mv /var/lib/debfoster/keepers /var/lib/debfoster/keepers.bak # Sauve l'ancien fichier si existant !
+ sudo debfoster -q # Crée la liste de paquets dans le fichier /var/lib/debfoster/keepers
+
+===APT-dpkg===
+;Recherche
+ apt-cache search outlook
+;Liste des paquet installer sans les dépendances (résultat dans /var/lib/debfoster/keepers).
+ sudo rm /var/lib/debfoster/keepers; sudo debfoster -q
+'''Build'''
+ sudo apt-get build-dep package
+ apt-get -b source package
+or
+ sudo apt-get build-dep package
+ apt-get -b source package
+ cd package-version
+ dpkg-buildpackage -b -uc
+
+ https://linuxfr.org/tips/19.html 
+ http://www.fr.debian.org/doc/manuals/apt-howto/index 
+ http://www.fr.debian.org/doc/manuals/apt-howto/ch-search.fr.html#s-apt-file 
+ http://www.fr.debian.org/doc/manuals/apt-howto/ch-sourcehandling.fr.html
+
+'''Script de désinstallation'''
+ /var/lib/dpkg/info/*.prem
+
+'''Liste des fichiers d'un paquet'''
+ dpkg -L paquet
+
+'''Appartenance d'un fichier à un paquet'''
+ dpkg -S fichier
+
+; search ubuntu packages to find which package contains the executable program programname:
+ apt-file find bin/programname
+
+'''Enlever les résidus de configuration'''
+ sudo dpkg --purge `dpkg -l | grep ^rc | awk '{print $2}'`
+
+'''Connaître les plus gros paquets'''
+ dpkg-query -W --showformat='${Installed-Size} ${Package} ${Status}\n'|sort -n|grep installed
+ou
+ wajig size|grep installed
+
+; keys
+ sudo apt-key list
+
+ sudo apt-key add /usr/share/keyrings/*
+
+; create ~/.quiltrc with:
+ QUILT_PATCHES=debian/patches
+ QUILT_NO_DIFF_INDEX=1
+ QUILT_NO_DIFF_TIMESTAMPS=1
+ QUILT_REFRESH_ARGS="-p ab"
+
+; create a patch
+ dquilt new <foo.patch>
+ dquilt add <file>
+ dquilt refresh
+ dquilt header -e
+
+; update a patch
+ dquilt pop <foo.patch>
+ dquilt refresh
+ while dquilt push; do dquilt refresh; done
+
+sources:
+* http://www.debian.org/doc/manuals/maint-guide/update.en.html
+* http://wiki.debian.org/UsingQuilt
+* http://www.debian.org/doc/manuals/maint-guide/modify.en.html
+
+=== YUM-rpm ===
+Trouver un fichier disponible mais pas installer
+ rpm -qf /sbin/lsusb
+
+Lister les paquets
+ rpm -qa | grep <paquet>
+
+Liste des fichiers d'un paquet
+ rpm -ql paquet
+
+Appartenance d'un fichier à un paquet
+ rpm -qf fichier
