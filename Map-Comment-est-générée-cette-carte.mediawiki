@@ -1,0 +1,143 @@
+== Vocabulaire utilisé ==
+
+* Les '''dalles''' sont des image de 1°x1° générée depuis un fichier SRTM.
+* Les '''tuiles''' sont des images générée par MapNik utile pour OpenLayers.
+
+== Description rapide ==
+
+* Importer les donnée OSM dans PostGIS.
+* Compiler colors-hade.cpp et void-filling.cpp.
+* Générer les dalles SRTM color-shade et importer les données de contour avec '''do''' (prends environ 1 semaine) <pre>cd /media/Mapnik/SRTM/hgt;ionice -c3 nice -n 19 ../../scriptes/do *.hgt.zip</pre>
+* Générer les dalles Aster color-shade et importer les données de contour avec '''do-aster''' (prends plusieurs jours suivant le nombre de fichiers, sur mon ordi environ 40s par fichier.) <pre>cd /media/Mapnik/Aster/Sources;ionice -c3 nice -n 19 ../../scriptes/do-aster *.zip</pre>
+* Générer les différentes couches avec '''postdo''' (prends environ 6 jours sur mon ordi) <pre>cd /media/Mapnik/SRTM;ionice -c3 nice -n 19 ../scriptes/postdo</pre>
+* Créer le fichier MapNik pour toutes les différentes dalles colorshade avec (prends plusieurs heures) '''maketiff_xml''' <pre>cd /media/Mapnik/scriptes;ionice -c3 nice -n 19 ./maketiff_xml</pre>
+* Génère le fichier MapNik pour les contours avec '''generatexml''' (si mes souvenirs sont bon prends environ 1 heure) <pre>cd /media/Mapnik/scriptes;ionice -c3 nice -n 19 ./generatexml</pre>
+* [http://wiki.openstreetmap.org/wiki/Mapnik#Rendering_with_Mapnik Préparer MapNik].
+* Générer les tuiles avec MapNik avec '''generate_tiles.py''' (comme ordre d'idée le zoom 11 sur l'Europe m'a pris environ on 4 jours ...) <pre>cd /media/Mapnik/mapnik;ionice -c3 nice -n 19 ./generate_tiles.py</pre>
+
+
+* Générer le fond marin <pre>cd /media/Mapnik/Fond-marin/GEBCO_08;ionice -c3 nice -n 19 python test-multi;ionice -c3 nice -n 19 ../../scriptes/postdo-fonds</pre>
+
+== Mon organisation des répertoire ==
+/media/Mapnik/mapnik - utilitaire osm pour MapNik (svn checkout http://svn.openstreetmap.org/applications/rendering/mapnik).
+
+/media/Mapnik/demtools - colors-hade.cpp et void-filling.cpp.
+
+/media/Mapnik/SRTM - SRTM scriptes (do, scale2.txt, maketiff-xml.py,srtm_generate_hdr.sh).
+
+/media/Mapnik/SRTM/data - Contiens les données SRTM téléchargées.
+
+/media/Mapnik/Aster/Sources - Contiens les données SRTM téléchargées.
+
+/media/Mapnik/SWBD - Contiens les donnée SWBD de contour des étendue d'eau (ftp://e0srp01u.ecs.nasa.gov/srtm/version2/SWBD)
+
+/var/www/map - Répertoire du serveur web.
+
+== Importer les données OSM ==
+Installer PostGis 8.3 avec les modules contrib.
+
+<pre>
+sudo -u postgres -i
+createuser user
+createdb -E UTF8 -O user osm
+createlang plpgsql osm
+psql -d osm -f /usr/share/postgresql-8.3-postgis/lwpostgis.sql
+psql -d osm -f /usr/share/postgresql-8.3-postgis/spatial_ref_sys.sql
+psql -d osm -f /home/sbrunner/workspace/Mapnik/osm2pgsql/900913.sql
+psql -d osm -f /usr/share/postgresql/8.3/contrib/_int.sql
+psql -d osm -f /media/Mapnik/mapnik/900913.sql 
+#psql -d osm -f /media/Mapnik/mapnik/setup_z_order.sql
+exit
+
+osm2pgsql --slim --merc --create planet-date.bz
+</pre>
+
+
+* [http://wiki.openstreetmap.org/wiki/Minutely_Mapnik Minutely_Mapnik]
+* [http://wiki.openstreetmap.org/wiki/HikingBikingMaps#Download_and_import_of_OSM_data_into_postgis Download_and_import_of_OSM_data_into_postgis]
+
+== Compiler colors-shade.cpp et void-filling.cpp ==
+<pre>
+g++ -O3 color-shade.cpp -lMagick++ -lX11  -lgdal1.5.0 -L/usr/lib/ -I/usr/include/gdal/ -o color-shade
+g++ -O3 void-filling.cpp -lMagick++ -lX11  -lgdal1.5.0 -L/usr/lib/ -I/usr/include/gdal/ -o void-filling
+mkdir ~/bin
+ln -s "`pwd`/color-shade" ~/bin
+ln -s "`pwd`/void-filling" ~/bin
+echo "export PATH=$PATH:~/bin" &gt;&gt; ~/.bashrc
+</pre>
+
+== MapNik ==
+
+* Dans le fichier generate_tiles.py commenter les lignes 97 et 98 :
+<pre>#                    command = "convert  -colors 255 %s %s" % (tile_uri,tile_uri)
+#                    call(command, shell=True)</pre>
+* Modifier la fin du fichier a votre convenance.
+* Définir les variable d'environnement suivante :
+<pre>export MAPNIK_MAP_FILE=/media/Big/Mapnik/mapnik/osm-my.xml
+export MAPNIK_TILE_DIR=/var/www/map/tiles</pre>
+* Pour générer les tuiles exécuter le scripte generate_tiles.py
+* Vous pouvez également utiliser le scripte generate_map.py pour créer une carte spécifique (regardez le début du fichier).
+
+== Données requise ==
+
+* Donnée altimétrique : [ftp://e0srp01u.ecs.nasa.gov/srtm/version2/SRTM3/ ftp://e0srp01u.ecs.nasa.gov/srtm/version2/SRTM3/] (/media/Big/Mapnik/SRTM/data)[ftp://e0srp01u.ecs.nasa.gov/srtm/version2/SRTM3/ ]
+* Fichier OSM : [http://download.geofabrik.de/osm/ http://download.geofabrik.de/osm/] ou [http://wiki.openstreetmap.org/wiki/Planet.osm http://wiki.openstreetmap.org/wiki/Planet.osm] (/media/Big/Mapnik)
+* World boundaries : [http://tile.openstreetmap.org/world_boundaries-spherical.tgz http://tile.openstreetmap.org/world_boundaries-spherical.tgz] (/media/Big/Mapnik/mapnik)
+* Processed : [http://hypercube.telascience.org/~kleptog/processed_p.zip http://hypercube.telascience.org/~kleptog/processed_p.zip] (/media/Big/Mapnik/mapnik)
+
+== Programme requis ==
+
+* [http://www.mapnik.org/ MapNik] (svn version 2.2008) [http://www.mapnik.org/]
+* [http://postgis.refractions.net/ PostGIS]
+* [http://wiki.openstreetmap.org/wiki/Osm2pgsql Osm2pgsql] (svn version 2.2008) [http://wiki.openstreetmap.org/wiki/Osm2pgsql]
+* [http://www.gdal.org/ GDAL tools]
+
+PPA for Ubuntu : https://launchpad.net/~stephane-brunner/+archive/mapnik
+
+== Fichiers utilisé ==
+
+; Remplissage des trous pour les dalles SRTM
+* [http://map.stephane-brunner.ch/files/demtools/void-filling.cpp void-filling.cpp] (/media/Mapnik/scriptes/demtools)
+; Calcule colorshade
+* [http://map.stephane-brunner.ch/files/demtools/color-shade.cpp color-shade.cpp] (merci a [http://www.perrygeo.net/wordpress/?p=7 PerryGeo] qui a fourni la base) (/media/Mapnik/scriptes/demtools)
+; Définition des couleurs par altitudes
+* [http://map.stephane-brunner.ch/files/scale2.txt scale2.txt] (/media/Mapnik/scriptes)
+; Extraction des données SRTM
+* [http://map.stephane-brunner.ch/files/srtm_generate_hdr.sh srtm_generate_hdr.sh] (/media/Mapnik/scriptes) ([http://mpa.itc.it/rs/srtm/ original])
+; Automatisation du calcule des dalles d'altitude (colorshade) de 1°x1°
+* [http://map.stephane-brunner.ch/files/do do] (/media/Mapnik/scriptes)
+; Ajoute les étendue d'eau sur les dalle colorshade (si mes souvenirs sont bon !)
+* [http://map.stephane-brunner.ch/files/doSWBD doSWBD] (/media/Mapnik/scriptes)
+; Crée les fichiers shp pour les contours
+* [http://map.stephane-brunner.ch/files/do-contour do-contour] (/media/Mapnik/scriptes)
+; Remplissage des trous entre les dalles
+* [http://map.stephane-brunner.ch/files/demtools/void-filling-color.cpp void-filling-color.cpp] (/media/Mapnik/scriptes/demtools)
+; Scriptes d'assemblage des tuiles en plusieurs couches :
+# 1°x1°
+# 1°x90°
+# 6°x90°
+# 180°x90°
+# 360°x180° (complet)
+* [http://map.stephane-brunner.ch/files/postdo postdo] (/media/Mapnik/scriptes)
+* [http://map.stephane-brunner.ch/files/postdoSWBD postdoSWBD] (/media/Mapnik/scriptes) je ne sais plus si je l'ai utilisé finalement.
+; Créer le fichier MapNik pour toutes les différentes dalles colorshade
+* [http://map.stephane-brunner.ch/files/maketiff_xml maketiff_xml.py] (/media/Mapnik/scriptes)
+; Génère le fichier MapNik pour les étendue d'eau (plus utiliser me semble-t-il !)
+* [http://map.stephane-brunner.ch/files/generatexmlSWBD generatexmlSWBD] (/media/Mapnik/scriptes)
+; Génère le fichier MapNik pour les contours
+* [http://map.stephane-brunner.ch/files/generatexml generatexml] (/media/Mapnik/scriptes)
+; Fichier de style MapNik pour le calcule final
+* [http://map.stephane-brunner.ch/styles/srtm.xml srtm.xml] (/media/Mapnik/styles)
+; Script modifié de calcule des tuiles
+* [http://map.stephane-brunner.ch/files/generate_tiles.py generate_tiles.py] (/media/Mapnik/mapnik/scriptes)
+; Fichiers pour la publication web
+* [http://map.stephane-brunner.ch/index.html index.html] (/var/www/map)
+* [http://map.stephane-brunner.ch/stephane-maps.js stephane-maps.js] (/var/www/map)
+
+== Lien contexte ==
+
+* [http://wiki.openstreetmap.org/wiki/HikingBikingMaps http://wiki.openstreetmap.org/wiki/HikingBikingMaps]
+* [http://trac.mapnik.org/wiki/ManagingLargeXmlFiles#ExternalEntities http://trac.mapnik.org/wiki/ManagingLargeXmlFiles#ExternalEntities]
+* [http://wiki.openstreetmap.org/wiki/Mapnik http://wiki.openstreetmap.org/wiki/Mapnik]
+
+Pour toutes question ou remarque poster un message.
