@@ -1,0 +1,45 @@
+==Liste Nombres==
+
+* <math>\varphi \approx 1,618034</math>, c'est le [[nombre d'or]].
+* [[e (constante mathématique)|e]] &asymp; 2,718281828, la base des [[logarithme naturel|logarithmes naturels]].
+* [[pi|&pi;]] &asymp; 3,141592, le rapport du diamètre d'un [[cercle]] avec sa circonférence.
+* [[7 (nombre)|7]] &plusmn; [[2 (nombre)|2]], en [[science cognitive|sciences cognitives]], l'estimation de [[George A. Miller]] du nombre d'objets qui peuvent être pensés par l'esprit humain. 
+* Les [[10 (nombre)|dix]] [[planète]]s du [[système solaire]].
+* Il y a 10 [[doigt]]s dans une paire de [[main]]s humaines.
+* Il y a 26 lettres dans l'[[alphabet latin]].
+* Dans les sports professionnels nord-américains, les joueurs portent typiquement des numéros d'uniformes allant de [[1 (nombre)|1]] à [[99 (nombre)|99]]. Dans certains sports, 0 et 00 sont aussi permis, donnant [[101 (nombre)|101]] combinaisons différentes.
+* Il y a 100 sénateurs au sénat des U.S.A.
+* Il y a 128 caractères dans la table [[ASCII]].
+* En 2003, il existe [[191 (nombre)|191]] états membres aux Nations Unies.
+* Il y a 2000-3000 lettres dans une page de texte dactylographiée.
+* L'[[ADN]] des [[virus]] les plus simples possèdent environs 5000 paires de bases.
+* 10 000 ''':''' considéré dans la [[Grèce antique]] comme un très grand nombre. Les [[Grèce antique|grecs]] l'appelaient ''murias'', ce qui a donné en [[français]], le mot '''myriade'''. C'est l'acte de naissance de la notion de ''grand nombre'' dans la civilisation occidentale.
+* Chaque neurone dans le [[cerveau humain]] est estimé être connecté à 10 000 autres.
+* Il existe 20 000 à 40 000 [[idéogramme]]s [[Culture chinoise|chinois]], dépendant de la façon de les compter.
+* Chaque être humain est estimé avoir 30 000 à 40 000 [[gène]]s.
+* En [[juillet]] [[2004]], le plus grand nombre de décimales de <math>\pi\,</math> [[Pi|&pi;]] qui ont été récitées de mémoire - > 42 000.
+* ''Cheveux sur la tête :'' une chevelure humaine moyenne possède environ 100 000 à 150 000 cheveux.
+* En [[juillet]] [[2004]], il y avait approximativement 350 000 articles dans [[Wikipedia]].
+* ''Mots anglais :'' Le ''[[New Oxford Dictionary of English]]'' contient 350 000 définitions de [[mot]]s [[Angleterre|anglais]].
+*  Il y a 564 000 mots dans ''[[Guerre et paix]]''.
+*  La base de données [[FreeDB]] contient les informations (titres, artistes) d'environ 700 000 [[compact disc]]s différents.
+*3 × 10<sup>8</sup> &nbsp;''':''' ordre de grandeur de la [[vitesse]] de la [[lumière]] dans le vide &nbsp;en unité &nbsp;[[Système international|SI]] &nbsp;&nbsp;( m/s )
+*1,08 × 10<sup>9</sup> &nbsp;''':''' ordre de grandeur de la [[vitesse]] de la [[lumière]] dans le vide &nbsp;en &nbsp;( km/h )
+*10<sup>10</sup> = 10 milliards ''':''' ordre de grandeur du nombre de &nbsp;[[galaxie]]s &nbsp;contenues dans &nbsp;[[Univers|l'Univers]] &nbsp;observable.
+*10<sup>11</sup> = 100 milliards ''':''' ordre de grandeur du nombre &nbsp;[[étoile|d'étoiles]] &nbsp;dans notre &nbsp;[[Voie lactée]].
+*7 × 10<sup>22</sup> &nbsp;''':''' nombre estimé d'étoiles contenues dans l'Univers observable.
+*N<sub>A</sub> ≈ 6,0221353 × 10<sup>23</sup> &nbsp;''':''' c'est le [[nombre d'Avogadro]] &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;( utilisé en [[Physique]] et en [[Chimie]] ).
+*1 255 205 709 190 661 721 292 000 ''':''' ordre du 24{{e}} [[groupe sporadique]].
+*N<sub>L</sub> ≈ 2,6867773 × 10<sup>25</sup> &nbsp;''':''' c'est la constante de Loschmidt &nbsp;&nbsp;&nbsp;&nbsp;( voir [[Constante physique]] ).
+*5 × 10<sup>27</sup> ''':''' taille estimée ( en mètres ) de l'Univers observable.
+*10<sup>51</sup> ''':''' nombre de grains de sable nécessaires pour remplir l'Univers, calculé par &nbsp;[[Archimède]] &nbsp;dans son livre &nbsp;''le compteur de sable''.
+*2<sup>46</sup>·3<sup>20</sup>·5<sup>9</sup>·7<sup>6</sup>·11<sup>2</sup>·13<sup>3</sup>·17·19·21·29·31·41·47·59·71 ≈ 8 × 10<sup>53</sup> &nbsp;''':''' ordre du plus gros groupe sporadique, appelé &nbsp;'''monstre de Ficher'''.
+*10<sup>80</sup> à 10<sup>87</sup> ''':''' c'est l'ordre de grandeur estimé du nombre de [[Particule élémentaire|particules élémentaires]] contenues dans l'Univers.
+*10<sup>100</sup> ''':''' c'est le [[gogol]] &nbsp;&nbsp;(101 chiffres).
+*M<sub>521</sub> = &nbsp;2<sup>521</sup> − 1 ''':''' 13-ième [[nombre premier de Mersenne]] découvert en [[1952]]. Il est le premier à dépasser le gogol (157 chiffres).
+*M<sub>6 972 593</sub> = &nbsp;2<sup>6 972 593</sup> − 1 ''':''' 38-ième nombre premier de Mersenne découvert en [[1999]]. Il est le premier à dépasser la barre du million de chiffres (2 098 960 chiffres).
+*M<sub>25 964 951</sub> = &nbsp;2<sup>25 964 951</sup> − 1 ''':''' Le plus grand [[nombre premier]] connu en [[2005]] (7 816 230 chiffres). 42-ième nombre premier de Mersenne.
+*10<sup>gogol</sup> ''':''' c'est le [[gogolplex]] &nbsp;&nbsp;(gogol+1 chiffres).
+*<math>10^{10^{10^{34}}}</math> ''':''' nombre de Skewes intervenant dans des travaux, datant de 1933, sur la &nbsp;[[Théorème des nombres premiers|répartition des nombres premiers]].
+*<math>10 \uparrow \uparrow 6=10 \uparrow^2 6</math> ''':''' nombre de Folkman. Si un [[Théorie des graphes|graphe]] ne possède pas de sous-graphe isomorphe au [[graphe complet]] K<sub>4</sub> et si, quel que soit le [[Coloration de graphe|coloriage]] de ses arêtes à l'aide de deux couleurs, il existe un triangle monochromatique, alors le nombre de ses sommets est supérieur ou égal au nombre de Folkman ( voir [[Notation des puissances itérées de Knuth]] ).
+*<math>G=f^{(64)}(4)=(f \circ f \circ \cdots \circ f)(4)</math> ''',''' &nbsp;avec &nbsp;64 exemplaires &nbsp;de la &nbsp;fonction &nbsp;''':''' &nbsp;<math>f(n)=3\rightarrow 3\rightarrow n=3 \uparrow^n 3</math>'''.''' C'est le &nbsp;nombre &nbsp;de &nbsp;Graham''',''' qui est''',''' en 2004''',''' le plus grand nombre jamais utilisé dans une démonstration mathématique pertinente'''.''' ( voir [[Notation des flèches chaînées de Conway]] ).
