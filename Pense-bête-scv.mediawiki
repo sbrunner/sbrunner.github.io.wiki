@@ -1,0 +1,175 @@
+== SVN ==
+
+; sets to executable
+ svn propset svn:executable ON <file>
+
+; better status
+ svn st|grep -v ^[XP?]|grep -v ^$
+
+== Git ==
+<big>
+{| class="wikitable"
+! Etat !! HEAD^ !! HEAD !! index !! copie locale
+|-
+|colspan=5| 
+ git clone 
+|-
+| (0) || v1 || v2 || vide || v2
+|-
+|colspan=5| 
+ vi|emacs
+|-
+| (1) || v1 || v2 || vide || modifié
+|-
+|colspan=5| 
+ git reset --hard # -> (0)
+ git checkout -> (0)
+ git add -p # partiel -> (3)
+ git add # copie loacal -> index
+|-
+| (2) || v1 || v2 || modifié || index
+|-
+|colspan=5| 
+ git reset --hard # -> (0)
+ git reset --mixed # -> (1)
+ git commit # -> (4)
+ vi|emacs
+|-
+| (3) || v1 || v2 || modifié || modifié
+|-
+|colspan=5|
+ git reset --hard # -> (0)
+ git diff # diff index - local
+ git diff --cached # diff HEAD - index
+ git checkout # -> (2)
+ git commit # -> (5)
+|-
+| (4) || v2 || v3 || vide || v3
+|-
+|colspan=5|
+ git reset --hard HEAD^ # -> (0)
+ git reset --mixed HEAD^ # -> (1)
+ git reset --soft HEAD^ # -> (2)
+ vi|emacs
+|-
+| (5) || v2 || v3 || vide || modifié
+|}
+</big>
+
+; Crée une branche
+ git checkout -b ''name''
+; Switch de branche
+ git checkout ''name''
+; Liste les branches
+ git branch -a
+; Récupère un repository
+ git clone ''repository'' [''répertoire'']
+; Modifie le message du dernier commit
+ git commit --amend
+; Commit (local)
+ git commit -m ''message''
+; Versions précédentes
+ git log
+; Pousser la branche dans le repository distant
+ git push
+; Pousser la branche dans une nouvelle branche du repository distant
+ git push -u origin ''branche''
+; Merger une branche dans le master
+ git checkout master
+ git merge ''branche''
+; Récupère les modification du repository distant
+ git pull --rebase
+; Liste de l’état des fichiers
+ git status
+; grep files in git
+ git grep
+; Liste, gestion des repository distant
+ git remote
+; Retrouver en ancienne révision HEAD -> copie locale
+ git reset --hard revision
+; Rebase d'une branche depuis master
+ git rebase master
+ # follow instructions (use git add to mark a file as merged)
+ git push --force
+; Log des révisions qui sont dans la branche master mais pas ne sont pas dans la branche 1.3
+ git log master --not --remotes=*/1.3
+; Log marge (only on one branche)
+ git log --merges
+
+http://eagain.net/articles/git-for-computer-scientists/
+
+=== Submodules ===
+; Initialise
+ git submodule update --init
+; Update submodules to last version
+ # git submodule foreach git checkout master # if wanted
+ git submodule foreach git pull --rebase
+; Update submodules to repository
+ git pull --rebase
+ git submodule update
+
+=== Fork ===
+; Rebase
+ git remote add upstream git://github.com/'<owner>'/'<project>'.git
+ git fetch upstream
+ git rebase upstream/master
+
+=== GitHub PullRequest ===
+Add in .git/config :
+
+ [remote "upstream"]
+      url = git@github.com:<user>/<project>.git
+      fetch = +refs/heads/*:refs/remotes/upstream/*
+      fetch = +refs/pull/*/head:refs/remotes/upstream/pr/*
+
+Puis :
+ git fetch upstream
+ git chechout pr/260
+
+=== DPKG-GIT (git-buildpackage) ===
+
+Update upstream sources:
+
+ git-import-orig ../osrm_0.3.6.tar.gz -u 0.3.6
+
+Import Patch queue:
+
+ gbp-pq import
+
+Reapply, update patches:
+
+ gbp-pq rebase
+
+Edit patch queue
+
+Export patch queue
+
+ gbp-pq export
+
+Build with pbuilder:
+
+ DIST=wheezy ARCH=amd64 git-buildpackage --git-export-dir=/home/sbrunner/build-area/<package>
+
+See also:
+* https://wikitech.wikimedia.org/wiki/Git-buildpackage
+* http://honk.sigxcpu.org/projects/git-buildpackage/manual-html/gbp.html
+* http://sigxcpu.org/piki/development/debian_packages_in_git/
+
+=== SVN ===
+
+==== from SVN ====
+
+ git svn clone --authors-file=authors.txt <svn-url> <folder>
+ git remote add origin <git-url>
+ git push origin master
+
+reprendre le 'git svn clone':
+
+ git svn fetch --authors-file=authors.txt
+
+=== Git-SVN alone ===
+
+ git svn clone <url>
+ git add ...
+ git commit ...
+ git svn dcommit
