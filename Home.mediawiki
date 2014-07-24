@@ -1,0 +1,31 @@
+Hello !
+
+Je m’appelle Stéphane Brunner j’habite à [[wikipedia:Paudex|Paudex]].
+
+== Informatique ==
+J’ai été convaincu par le [[wikipedia:Logiciel Libre|Logiciel Libre]] depuis que j’ai eu marre des [[wikipedia:Écran bleu de la mort|Blue Screen]].
+
+En premier lieu, j’ai essayé [[wikipedia:Red Hat|Red Hat]] (mi 2003) mais comme je voulais tout faire avec mon [[wikipedia:ordinateur|ordinateur]] je me suis très vite dirigé vers le monde [[wikipedia:Debian|Debian]] (testing - 2004) puis [[wikipedia:Ubuntu Linux|Ubuntu Linux]] (mi 2005) en passant pas [[wikipedia:Mepis|Mepis]] (2004).
+
+==Formations==
+* J’ai effectué un [[wikipedia:apprentissage|apprentissage]] en [[wikipedia:électronique|électronique]] aux Télécom PTT actuellement nommée [[wikipedia:Swisscom|Swisscom]].
+* J’ai une formation d’[[wikipedia:ingénieur|ingénieur]] en [[wikipedia:télécommunications|télécommunications]] à [http://eivd.ch l’école d’ingénieur ETS] à [[wikipedia:Yverdon|Yverdon]].
+
+==Loisirs==
+* [http://fr.wikipedia.org/wiki/Marche Marche en montagne] ;
+* [http://fr.wikipedia.org/wiki/Ski#Ski_alpin Ski] ;
+* [http://fr.wikipedia.org/wiki/Ubuntu Ubuntu] ;
+* [http://fr.wikipedia.org/wiki/Sonorisation Sonorisation], [http://fr.wikipedia.org/wiki/Projection_cin%C3%A9matographique#La_projection_vid.C3.A9o Vidéo projection] ;
+
+==Bénévolat==
+* Je donne une partie de mon temps libre pour l’entretien du parc informatique et du site internet d'une association, les [[wikipedia:Fabricants de Joie|Fabricants de Joie]], active parmi les enfants, les ados et les familles.
+
+==Sites préférés==
+* [http://framasoft.net Framasoft] annuaire de logiciel libre
+* [http://www.ubuntu-fr.org/ Ubuntu] distribution [[wikipedia:Linux|Linux]]
+* [http://jeuxlibres.net Jeux libres] annuaire de jeux libres
+* [http://fr.wikipedia.org Wikipédia] encyclopédie libre
+* [http://e-sword.org e-Sword] ensembles de logicielles d'étude biblique
+
+== Voir aussi ==
+* [[Utilisateur:Stéphane Brunner]]
