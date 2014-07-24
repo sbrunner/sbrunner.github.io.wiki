@@ -1,0 +1,160 @@
+==Shell script==
+* http://madchat.org/coding/sh/write_a_shell_script-fr.htm
+* http://lea-linux.org/cached/index/Dev-shell_script.html
+* http://cybersdf.org/2006/01/21/172-guide-survie-en-ligne-de-commande
+* http://www.linuxfocus.org/Francais/September2001/article216.shtml
+* http://www.shellunix.com/csh.html
+
+'''Start ksh'''
+ exec ksh
+
+=== Permission de fichiers pas défaut ===
+Dans le fichier ''/etc/profile'' change ''umask 022'' en par exemple ''umask 002'' (pour donner le droit d'écriture au groupe).
+* http://www.linuxforums.org/security/file_permissions.html
+
+=== Grep ===
+Négatif
+ grep -v
+
+===Sed===
+Find-replace
+ sed 's/find/replace/g' file
+
+Enlève ligne vide
+ <nowiki>sed '/^[[:space:]]*$/d' file</nowiki>
+
+Paramètres
+ sed 's/(find)/pre\1post/g' file
+
+Supprime double fin de ligne
+ sed ':a;N;$!ba;s/\n\n/\n/g' file
+
+Supprime tous les espaces en fin de ligne
+ find -name "*.js" -print | while read f;
+ do
+   <nowiki>sed -i 's/[[:space:]]*$//g' "$f"</nowiki>
+ done
+
+
+Voir aussi :
+* http://thomas.leduc.free.fr/faqs/index.php?theme=sed
+* http://www.shellunix.com/sed.html
+
+===find===
+
+Simple find grep:
+ find . -type f -print | xargs grep TODO
+
+Lister les fichiers java :
+
+ find . -name *.java -print | while read f; 
+ do
+    echo $f
+ done
+
+Convention d'encodage des nom de fichiers (à tester, ne gère pas les dossiers !!!) :
+ find . -name *.java -print | while read f; 
+ do
+    f2=`echo $f | iconv --from-code=ISO-8859-1 --to-code=UTF-8`;
+    echo "from: $f";
+    echo "to:   $f2";
+    #mv $f $f2;
+ done
+
+=== détachement du terminal ===
+; screen
+* http://clx.anet.fr/spip/article.php3?id_article=242
+
+ screen cmd
+ # detatch
+ Ctrl+a d
+ # re-attache
+ screen -d -r
+
+ # new tab with title
+ screen -t 'title'
+ # edit title
+ C-a A
+
+ auto start : http://taint.org/wk/RemoteLoginAutoScreen
+
+; nohup
+* http://www.linux-kheops.com/doc/man/manfr/man-html-0.9/man1/nohup.1.html
+
+=== at ===
+
+; time e.g. 12:45
+ echo "<cmd>" | at -m <time>
+
+; list
+ at -l
+
+; now
+ echo "<cmd>" | at -m now
+
+===jobs===
+
+ C-z => current job to background
+ jobs => list
+ fb => background log to forground
+
+===bash===
+!! refait la dernière commande
+!cmd refait la dernière commande commençant par cmd
+!cmd:p permet de visualiser la dernière commande commençant par cmd
+
+; Press Any Key to Continue:
+ read -sn 1 -p "Press any key to continue..."
+
+; Error to message
+: Envoie la sortie d’erreur et la sortie standard
+ ls /toto 2>&1 > ls.txt
+
+===Autre===
+; nb lignes :
+ wc -l
+; split :
+ split [-linecount | -l linecount ] [ -a suffixlength ] [file [name] ]
+ split -l 300 file.txt new
+; fichiers ouvert :
+ lsof
+; Librairies utilisées :
+ ldd `which sox`
+
+===sysV rc===
+ sudo uptade-rc.d ''ServiceName defaults
+
+
+
+
+== Configuration ==
+=== Clavier ===
+ sudo dpkg-reconfigure console-setup
+=== Langue ===
+ sudo dpkg-reconfigure locales
+=== Xorg ===
+ sudo dpkg-reconfigure xserver-xorg
+
+http://packages.debian.org/fr/squeeze/x11-utils
+
+=== Sudo ===
+
+Log on root
+
+ apt-get install sudo vim
+ visudo
+
+Add at end :
+
+ # Members of the admin group may gain root privileges
+ %admin ALL=(ALL) ALL
+
+then add admin groop
+
+ groupadd admin
+ adduser ''username'' admin
+ exit
+
+Log as username to remove root password
+
+ sudo passwd -l root
