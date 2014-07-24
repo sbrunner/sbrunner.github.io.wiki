@@ -1,0 +1,44 @@
+''Mise à jours VaudTax 2012''
+
+Cette petite procédure a l'avantage paraport a juste exécuter l'installeur :
+* Installer la bonne JVM inclue dans Ubuntu.
+* Détecter correctement Mozilla Firefox (=> aide fonctionnel).
+* Utiliser Evince a la place du très envahissant adobe acrobat reader.
+* Ajouter un joli icon sur le bureau pour lancer VaudTax.
+
+Introduisez simplement ces lignes dans le Terminal (Applications/Accessoires/Terminal) et normalement le tour est jouer !
+
+Devrais fonctionner sur hardy et karmic.
+
+<code><pre>
+# Go to home directory (install on ~/VaudTax_2012)
+cd
+
+# Install dependencies
+sudo apt-get install openjdk-7-jre evince
+
+# Download
+wget https://vaudtax-dl.vd.ch/vaudtax2012/telechargement/linux/VaudTax_2012.tar.gz -O VaudTax_2012.tar.gz
+
+# Uncompress
+tar -xzf VaudTax_2012.tar.gz
+
+# Remove downloaded file
+rm VaudTax_2012.tar.gz
+
+# Get an icon
+cd ~/VaudTax_2012
+wget http://upload.wikimedia.org/wikipedia/commons/thumb/1/1d/Wappen_Waadt_matt.svg/60px-Wappen_Waadt_matt.svg.png -O vaud.png
+convert vaud.png vaud.xpm
+
+# Create a desktop entry on the desktop
+echo "[Desktop Entry]
+Encoding=UTF-8
+Exec=$HOME/VaudTax_2012/vaudtax-2012
+Icon=$HOME/VaudTax_2012/vaud.xpm
+Name=VaudTax 2012
+Name[fr]=VaudTax 2012
+Terminal=false
+Type=Application" > $HOME/.local/share/applications/VaudTax2012.desktop
+chmod +x $HOME/.local/share/applications/VaudTax2012.desktop
+</pre></code>
