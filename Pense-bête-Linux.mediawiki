@@ -158,3 +158,102 @@ then add admin groop
 Log as username to remove root password
 
  sudo passwd -l root
+
+== Top ==
+ top # CPU
+ iftop # network
+ iotop
+ powertop
+ latencytop
+
+== Bluetooth ==
+
+ sudo hciconfig -a
+ hcitool dev
+
+; up
+ sudo hciconfig up hci0
+ sudo /etc/init.d/bluetooth restart
+
+; scan
+ hcitool scan
+
+; rfcomm
+ sudo vi /etc/bluetooth/rfcomm.conf
+
+; voir aussi
+: http://www.gentoo.org/doc/fr/bluetooth-guide.xml
+
+== Administration ==
+=== Locate ===
+ sudo ln -s /usr/bin/updatedb /etc/cron.hourly/
+
+==Disk==
+
+; Test d'integrité
+ e2fsck -Stpf
+
+; Correct system size _?
+ tune2fs -s1
+
+; Mesure vitesse :
+ sudo hdparm -Tt /dev/hdc
+
+; Partitions 
+ sudo fdisk -l 
+
+; UUID, ...
+ sudo blkid
+
+; Formater une clé USB
+ sudo mkfs.ext4 -m 0 -L ''LABEL'' /dev/sd?
+
+; Formater un disk pour des tuilles (df -i)
+ sudo mkfs.ext4 -m 0 -b 1024 -N 50000000 -L ''LABEL'' /dev/sd?
+
+; Nommer une partition
+ sudo tune2fs -L ''LABEL'' /dev/sd?
+
+debugfs testdisk ...
+
+== Grub ==
+ sudo grub
+
+ root (hd0,0)
+ find /boot/grub/stage1
+ setup (hd0)
+
+http://www.sorgonet.com/linux/grubrestore/
+
+== Supprime le [[Master boot record]] ==
+
+Enlever le MBR ainsi que la table de partitions :
+ dd if=/dev/null of=/dev/sdX bs=512 count=1
+
+Enlever uniquement le MBR :
+ dd if=/dev/null of=/dev/sdX bs=446 count=1
+
+http://www.cyberciti.biz/faq/linux-how-to-uninstall-grub/
+
+== Générate modeline ==
+ gtf 1920 1200 60 -x
+
+==Informations sur le système (uname)==
+Version complète du kernel
+ uname -r
+
+Nom de la machine
+ uname -n
+
+==USB view==
+ cat /proc/bus/usb/devices
+
+==Debian==
+gforge : alioth.debian.org
+* Debian-np
+* debian-multimadia
+* debian-desctup
+* http://bugs.debian.org/Bugs
+* http://db.debian.oeg
+* http://packages.debian.org
+
