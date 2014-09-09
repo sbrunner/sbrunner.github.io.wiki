@@ -113,4 +113,4 @@ Appartenance d'un fichier à un paquet
 === Reprepo ===
 
 Copie de staging à dev:
- /var/packages$ sudo -u reprepro reprepro -b apt/ -C mapserver-7.0 copysrc wheezy/staging wheezy/dev mapserver
+ sudo -u reprepro reprepro -b /var/packages/apt -C mapserver-7.0 copysrc wheezy/staging wheezy/dev mapserver
