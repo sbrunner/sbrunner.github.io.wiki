@@ -33,7 +33,7 @@ Supprime tous les espaces en fin de ligne
 <pre>
 find -name "*.js" -print | while read f;
 do
-   sed -i 's/[[:space:]]+$//g' "$f"
+   sed -i 's/[[:space:]]\+$//g' "$f"
 done
 </pre>
 
@@ -41,7 +41,7 @@ Supprime tous les espaces en fin de ligne dans GIT
 <pre>
 git grep [[:space:]]+$ | awk -F : '{{print $1}}' | uniq | while read f;
 do
-   sed -i 's/[[:space:]]+$//g' "$f"
+   sed -i 's/[[:space:]]\+$//g' "$f"
 done
 </pre>
 
