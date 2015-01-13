@@ -32,7 +32,13 @@ Supprime double fin de ligne
 Supprime tous les espaces en fin de ligne
  find -name "*.js" -print | while read f;
  do
-   <nowiki>sed -i 's/[[:space:]]*$//g' "$f"</nowiki>
+   <nowiki>sed -i 's/[[:space:]]+$//g' "$f"</nowiki>
+ done
+
+Supprime tous les espaces en fin de ligne dans GIT
+ git grep '[[:space:]]+$' | awk -F : '{{print $1}}' | uniq | while read f;
+ do
+   <nowiki>sed -i 's/[[:space:]]+$//g' "$f"</nowiki>
  done
 
 
