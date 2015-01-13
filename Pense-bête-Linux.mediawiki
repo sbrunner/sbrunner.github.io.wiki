@@ -30,17 +30,20 @@ Supprime double fin de ligne
  sed ':a;N;$!ba;s/\n\n/\n/g' file
 
 Supprime tous les espaces en fin de ligne
- find -name "*.js" -print | while read f;
- do
-   <nowiki>sed -i 's/[[:space:]]+$//g' "$f"</nowiki>
- done
+<pre>
+find -name "*.js" -print | while read f;
+do
+   sed -i 's/[[:space:]]+$//g' "$f"
+done
+</pre>
 
 Supprime tous les espaces en fin de ligne dans GIT
- git grep '[[:space:]]+$' | awk -F : '{{print $1}}' | uniq | while read f;
- do
-   <nowiki>sed -i 's/[[:space:]]+$//g' "$f"</nowiki>
- done
-
+<pre>
+git grep [[:space:]]+$ | awk -F : '{{print $1}}' | uniq | while read f;
+do
+   sed -i 's/[[:space:]]+$//g' "$f"
+done
+</pre>
 
 Voir aussi :
 * http://thomas.leduc.free.fr/faqs/index.php?theme=sed
