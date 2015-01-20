@@ -61,11 +61,11 @@ with sysv-rc-conf activate level 2, 3, 4, 5, 6, S
 
 === DNS ===
 
- [[wikipedia:fr:nslookup|nslookup]] name_to_test.com
+ nslookup name_to_test.com
 
- [[wikipedia:fr:Dig (programme informatique)|dig]] name_to_test.com
+ dig name_to_test.com
 
- [[wikipedia:fr:Dig (programme informatique)|dig]] +short -x {ip}
+ dig +short -x {ip}
 
  host {checkIp or hostname} [dns server]
 
