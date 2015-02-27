@@ -1,7 +1,7 @@
 ==Shell script==
 * http://madchat.org/coding/sh/write_a_shell_script-fr.htm
 * http://lea-linux.org/cached/index/Dev-shell_script.html
-* http://cybersdf.org/2006/01/21/172-guide-survie-en-ligne-de-commande
+* http://cybersdf.org/2006/01/21/172-guide-susrvie-en-ligne-de-commande
 * http://www.linuxfocus.org/Francais/September2001/article216.shtml
 * http://www.shellunix.com/csh.html
 
@@ -39,7 +39,7 @@ done
 
 Supprime tous les espaces en fin de ligne dans GIT
 <pre>
-git grep [[:space:]]+$ | awk -F : '{{print $1}}' | uniq | while read f;
+git grep ' $' | awk -F : '{{print $1}}' | uniq | while read f;
 do
    sed -i 's/[[:space:]]\+$//g' "$f"
 done
