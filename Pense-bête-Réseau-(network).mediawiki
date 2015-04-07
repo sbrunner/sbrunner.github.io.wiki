@@ -19,10 +19,6 @@ ou
 ;Lister les services lancés et les ports qu'ils utilisent
  nmap -p 1-10000 localhost
 
-;process tcp en mode listenning
- netstat -tlnp
-;process udp en mode listenning
- netstat -ulnp
 ;process en mode listenning
  netstat -lnp
 ;tous les process ouverts
