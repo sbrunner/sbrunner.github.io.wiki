@@ -5,8 +5,8 @@
 * http://www.linuxfocus.org/Francais/September2001/article216.shtml
 * http://www.shellunix.com/csh.html
 
-'''Start ksh'''
- exec ksh
+===Nice===
+ cd `pwd`
 
 === Permission de fichiers pas défaut ===
 Dans le fichier ''/etc/profile'' change ''umask 022'' en par exemple ''umask 002'' (pour donner le droit d'écriture au groupe).
@@ -133,9 +133,6 @@ Convention d'encodage des nom de fichiers (à tester, ne gère pas les dossiers 
 ===sysV rc===
  sudo uptade-rc.d ''ServiceName defaults
 
-
-
-
 == Configuration ==
 === Clavier ===
  sudo dpkg-reconfigure console-setup
@@ -148,10 +145,7 @@ http://packages.debian.org/fr/squeeze/x11-utils
 
 === Sudo ===
 
-Log on root
-
- apt-get install sudo vim
- visudo
+ sudo visudo
 
 Add at end :
 
@@ -265,4 +259,3 @@ gforge : alioth.debian.org
 * http://bugs.debian.org/Bugs
 * http://db.debian.oeg
 * http://packages.debian.org
-
